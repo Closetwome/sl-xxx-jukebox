@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+    video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover; /* Remplit tout l'écran sans bandes noires */
+      /* Remplace 'cover' par 'contain' si tu préfères voir toute l'image avec bandes noires */
+    }
+  </style>
+</head>
+<body>
+  <video id="v" autoplay controls playsinline></video>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mediaUrl = params.get("url");
+    if (mediaUrl) {
+      const video = document.getElementById("v");
+      video.src = mediaUrl;
+      video.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>
