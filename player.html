@@ -14,8 +14,8 @@
     video {
       width: 100vw;
       height: 100vh;
-      object-fit: contain; /* Remplit tout l'écran sans bandes noires */
-      /* Remplace 'cover' par 'contain' si tu préfères voir toute l'image avec bandes noires */
+      object-fit: contain;
+      background: #000;
     }
   </style>
 </head>
@@ -24,10 +24,20 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const mediaUrl = params.get("url");
+    const startTime = Math.max(0, parseFloat(params.get("t") || "0") || 0);
+
     if (mediaUrl) {
       const video = document.getElementById("v");
       video.src = mediaUrl;
-      video.play().catch(() => {});
+
+      video.addEventListener("loadedmetadata", () => {
+        if (startTime > 0 && isFinite(video.duration)) {
+          video.currentTime = Math.min(startTime, Math.max(0, video.duration - 1));
+        } else if (startTime > 0) {
+          video.currentTime = startTime;
+        }
+        video.play().catch(() => {});
+      }, { once: true });
     }
   </script>
 </body>
